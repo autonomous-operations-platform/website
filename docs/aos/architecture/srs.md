@@ -156,6 +156,7 @@ type TelemetryTimeRangeQuery struct {
     Start      time.Time
     End        time.Time
     Attributes map[string]string // all pairs must match
+    TimeField TelemetryTimeField // either BySourceTime or ByReceivedAt
 }
 
 type TelemetryCursorQuery struct {
