@@ -21,8 +21,9 @@ type TelemetryRecord struct {
 }
 ```
 
-**SourceTime** is the time when the signal was emitted at the source, using the time of the respective system.
-`ReceivedAt`, on the other hand, uses the time on the Satellite Host.
+**SourceTime** is the time when the signal occurred at the source, using the time of the respective system.
+`ReceivedAt`, on the other hand, uses the time on the Satellite Host when the record was received.
+Distinguishing between `SourceTime` and `ReceivedAt` allows correlating telemetry even when records from different sources are ingested with varying latency.
 Collectors should not persist traces as a single TelemetryRecord but as individual spans.
 As a result, `SourceTime` should be set to the span’s source time within each record.
 
