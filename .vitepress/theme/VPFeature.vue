@@ -89,7 +89,7 @@ const lucideIcons: Record<string, Component> = { Zap, ShieldCheck, RefreshCw }
   align-items: center;
   margin-bottom: 20px;
   font-size: 32px;
-  color: #3996f2;
+  color: var(--ao-blue);
 }
 
 .title {
