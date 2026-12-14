@@ -1,28 +1,60 @@
 import { defineConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
-import { readdirSync, readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+import { readdirSync, readFileSync, statSync } from "fs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-function getADRSidebarItems() {
-  const adrDir = resolve(__dirname, "../docs/adrs");
-  return readdirSync(adrDir)
-    .filter((f: string) => /^\d/.test(f) && f.endsWith(".md"))
-    .sort()
-    .map((f: string) => {
-      const slug = f.replace(/\.md$/, "");
-      const match = slug.match(/^(\d+)/);
-      const id = match ? `ADR-${match[1]}` : slug;
-      const content = readFileSync(resolve(adrDir, f), "utf-8");
-      const titleMatch = content.match(/^title:\s*(.+)$/m);
-      const title = titleMatch ? titleMatch[1].trim() : slug;
-      return {
-        text: `${id}: ${title}`,
-        link: `/docs/adrs/${slug}`,
-      };
-    });
+interface BlogPost {
+  title: string;
+  date: string;
+  url: string;
+}
+
+function getBlogSidebar() {
+  const blogDir = resolve(__dirname, "../blog");
+
+  function collectMdFiles(dir: string): string[] {
+    const results: string[] = [];
+    for (const entry of readdirSync(dir)) {
+      const full = resolve(dir, entry);
+      if (statSync(full).isDirectory()) {
+        results.push(...collectMdFiles(full));
+      } else if (entry.endsWith(".md") && entry !== "index.md") {
+        results.push(full);
+      }
+    }
+    return results;
+  }
+
+  const posts: BlogPost[] = [];
+  for (const file of collectMdFiles(blogDir)) {
+    const content = readFileSync(file, "utf-8");
+    const titleMatch = content.match(/^title:\s*["']?(.+?)["']?\s*$/m);
+    const dateMatch = content.match(/^date:\s*(\S+)/m);
+    const title = titleMatch?.[1] ?? file;
+    const date = dateMatch?.[1] ?? "1970-01-01";
+    const rel = file.slice(blogDir.length + 1).replace(/\\/g, "/");
+    const url = "/blog/" + rel.replace(/\.md$/, ".html");
+    posts.push({ title, date, url });
+  }
+
+  posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const byYear = new Map<string, BlogPost[]>();
+  for (const post of posts) {
+    const year = new Date(post.date).getFullYear().toString();
+    if (!byYear.has(year)) byYear.set(year, []);
+    byYear.get(year)!.push(post);
+  }
+
+  return Array.from(byYear.entries())
+    .sort((a, b) => Number(b[0]) - Number(a[0]))
+    .map(([year, yearPosts]) => ({
+      text: year,
+      items: yearPosts.map((p) => ({ text: p.title, link: p.url })),
+    }));
 }
 
 // https://vitepress.dev/reference/site-config
@@ -70,6 +102,7 @@ const config = withMermaid(
       nav: [
         { text: "Home", link: "/" },
         { text: "Documentation", link: "/docs/", activeMatch: "/docs/" },
+        { text: "Blog", link: "/blog/", activeMatch: "/blog/" },
       ],
 
       logo: {
@@ -86,6 +119,7 @@ const config = withMermaid(
       ],
 
       sidebar: {
+        "/blog/": getBlogSidebar(),
         "/docs/": [
           {
             text: "Introduction",
