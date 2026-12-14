@@ -4,6 +4,7 @@ date: 2026-12-14
 excerpt: "Autonomous Operations helps data center operators eliminate manual toil. Known incidents get resolved by pre-approved automation, and every manual fix becomes new automation. The project just published its initial codebase. This blog is where we share progress, updates, and news as the work moves forward."
 authors:
   - name: Felix Wolff
+    login: flxw
 tags:
   - announcement
 layout: doc
@@ -36,7 +37,7 @@ AO follows three design ideas:
 AO has three components. Each one has a single role.
 
 - The **Autonomous Operations Satellite (AOS)** reacts. It runs on bare metal and resolves known issues with deterministic rules. It keeps working when the rest of the system is degraded.
-- The **Operational Context Graph (OCG)** records. It is the single source of truth for inventory, telemetry, and executed actions. The OCG is also available as an [independent open-source project](https://operational-context-graph.dev).
+- The **Operational Context Graph (OCG)** records. It is the single source of truth for inventory, telemetry, and executed actions. The OCG is available as an [independent open-source project](https://operational-context-graph.dev).
 - The **Insight and Automation Platform (IAP)** reasons. It analyzes the recorded data, finds root causes, and proposes new automation for human approval.
 
 Together they form a feedback loop. Every resolved incident makes the next one easier to handle. Read more in the [architecture overview](/docs/introduction/architecture).
@@ -51,4 +52,4 @@ AO is developed by SAP as part of the [IPCEI-CIS](https://ipcei-cis.eu) initiati
 
 The documentation is live on this site. To understand the concepts, start with the [introduction](/docs/introduction/). To write code, follow the guide to [build your own satellite](/docs/adoption/build-your-own-satellite). Then [deploy it](/docs/adoption/how-to-deploy).
 
-Contribution guides are in progress. If you want to follow the work or get involved, the GitHub repositories are the place to start.
+Contribution guides are in progress. If you want to follow the work or get involved, [jump into the repo overview here](https://github.com/autonomous-operations-platform/).

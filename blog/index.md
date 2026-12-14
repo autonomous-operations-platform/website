@@ -32,7 +32,7 @@ function formatDate(date: string): string {
 <div class="blog-page">
   <div class="blog-header">
     <h1 class="blog-title">Blog</h1>
-    <p class="blog-subtitle">Release notes, announcements, and updates from the Operational Context Graph project.</p>
+    <p class="blog-subtitle">Release notes, announcements, and updates from the Autonomous Operations project.</p>
   </div>
 
   <div class="blog-tags" v-if="allTags.length">
