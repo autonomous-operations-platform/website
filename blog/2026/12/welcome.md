@@ -3,8 +3,7 @@ title: "Welcome: Autonomous Operations"
 date: 2026-12-14
 excerpt: "Autonomous Operations helps data center operators eliminate manual toil. Known incidents get resolved by pre-approved automation, and every manual fix becomes new automation. The project just published its initial codebase. This blog is where we share progress, updates, and news as the work moves forward."
 authors:
-  - name: Felix Wolff
-    login: flxw
+  - login: flxw
 tags:
   - announcement
 layout: doc

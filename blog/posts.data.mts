@@ -1,8 +1,7 @@
 import { createContentLoader } from "vitepress";
 
 export interface PostAuthor {
-  name: string;
-  login?: string;
+  login: string;
 }
 
 export interface Post {
